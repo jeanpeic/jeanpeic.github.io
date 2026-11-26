@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CapSmith: Contextual Refinement of Additive Text Captions for Video Storytelling</title>
+  <meta name="description" content="CapSmith (C&amp;C 2026): an ATC-authoring system that features a script panel that externalizes narrative structure and a variation-from-example workflow that proposes variants grounded in inferred intent and context.">
+  <link rel="canonical" href="https://jeanpeic.github.io/capsmith/">
+  <link rel="icon" href="CS-logo.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="CS-apple-touch.png">
+  <meta name="theme-color" content="#ffffff">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jeanpeic.github.io/capsmith/">
+  <meta property="og:title" content="CapSmith: Contextual Refinement of Additive Text Captions for Video Storytelling">
+  <meta property="og:description" content="C&amp;C 2026. An ATC-authoring system with a script panel that externalizes narrative structure and a variation-from-example workflow.">
+  <meta property="og:image" content="https://jeanpeic.github.io/capsmith/images/teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "CapSmith: Contextual Refinement of Additive Text Captions for Video Storytelling",
+    "alternateName": "CapSmith",
+    "description": "An ATC-authoring system with a script panel that externalizes narrative structure and a variation-from-example workflow.",
+    "url": "https://jeanpeic.github.io/capsmith/",
+    "image": "https://jeanpeic.github.io/capsmith/images/teaser.jpg",
+    "datePublished": "2026",
+    "sameAs": "https://doi.org/10.1145/3803784.3807559",
+    "isPartOf": "Proceedings of the 2026 Conference on Creativity and Cognition (C&C 2026)",
+    "author": [
+      { "@type": "Person", "name": "Saehui Hwang", "url": "https://saehuihwang.github.io/" },
+      { "@type": "Person", "name": "Jean-Peïc Chou", "url": "https://jeanpeic.github.io/" },
+      { "@type": "Person", "name": "Anh Truong" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+
+  <!-- Shared project-page styles (header, authors, chips, text column, BibTeX) -->
+  <link rel="stylesheet" href="../src/project.css">
+
+  <!-- Interactive teaser: pick a caption variation to see it on the video and in the script (CSS only) -->
+  <style>
+    /* First screen sits a little lower than the shared default */
+    .header {
+      padding-top: clamp(20px, 6.5vh, 82px);
+    }
+
+    .hero {
+      padding-bottom: clamp(0px, 3.5vh, 45px);
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        padding-top: 24px;
+      }
+    }
+
+    /* The teaser shrinks so the header, teaser and links fit on the first screen */
+    .atc-wrap {
+      container-type: inline-size;
+      margin: 0 auto;
+      width: min(100%, max(560px, calc((83vh - 275px) * 2.95)));
+      width: min(100%, max(560px, calc((83svh - 275px) * 2.95)));
+    }
+
+    /* Sized in em; 1em = 1/72 of the teaser width, so it scales as one piece */
+    .atc {
+      display: grid;
+      grid-template-columns: 30fr 40fr 30fr;
+      gap: 0 1.6em;
+      counter-reset: step;
+      font-size: 13px;
+      font-size: calc(100cqw / 72);
+      line-height: 1.35;
+    }
+
+    .atc-step {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .atc-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      min-height: 3em;
+      margin-bottom: 0.6em;
+      font-size: 1.05em;
+      line-height: 1.2;
+      color: #222;
+    }
+
+    .atc-num {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 1.9em;
+      height: 1.9em;
+      border-radius: 50%;
+      color: #fff;
+      background: #141414;
+      font-weight: bold;
+    }
+
+    /* Steps are numbered automatically, so hidden panels (smaller screens) don't leave gaps */
+    .atc-num::before {
+      counter-increment: step;
+      content: counter(step);
+    }
+
+    /* Boxes match the tallest one; the script text fills its box and fades out at the bottom */
+    .atc-panel {
+      flex: 1;
+      position: relative;
+      min-width: 0;
+      margin: 0;
+      padding: 1.15em 1.25em;
+      border: 0;
+      border-radius: 1.2em;
+      color: #e8e8e8;
+      background: #141414;
+      overflow: hidden;
+    }
+
+    /* 1 - Script */
+    .atc-script {
+      padding: 0;
+    }
+
+    .atc-script-inner {
+      position: absolute;
+      inset: 0;
+      padding: 1.15em 1.25em;
+      overflow: hidden;
+    }
+
+    .atc-script::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 2.2em;
+      border-radius: 0 0 1.2em 1.2em;
+      background: linear-gradient(transparent, #141414 85%);
+      pointer-events: none;
+    }
+
+    .atc-scene {
+      letter-spacing: 0.02em;
+    }
+
+    .atc-action {
+      margin: 0.15em 0 0.5em;
+      font-style: italic;
+      color: #9a9a9a;
+    }
+
+    .atc-cue {
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .atc-cue small {
+      display: block;
+      font-size: 0.7em;
+      color: #7d7d7d;
+    }
+
+    .atc-mood {
+      margin-left: 0.5em;
+      font-family: Menlo, Consolas, monospace;
+      font-size: 0.75em;
+      color: #f07c6a;
+    }
+
+    .atc-lines {
+      margin-top: 0.4em;
+      line-height: 1.9;
+    }
+
+    .atc-pause {
+      letter-spacing: 0.25em;
+      color: #8a8a8a;
+    }
+
+    .atc-pill {
+      padding: 0 0.45em;
+      border: 1px solid #5e8fe0;
+      border-radius: 0.3em;
+      color: #fff;
+      background: #2c5bab;
+      line-height: 1.5;
+      white-space: nowrap;
+      display: inline-grid;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    /* All captions share one grid cell, so the box keeps the width of the longest one */
+    .atc-pill > span,
+    .atc-overlay > span {
+      grid-area: 1 / 1;
+      visibility: hidden;
+    }
+
+    /* 2 - Player */
+    .atc-player {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.7em;
+      padding: 1.1em;
+    }
+
+    .atc-frame {
+      position: relative;
+      aspect-ratio: 616 / 347;
+      border-radius: 0.4em;
+      overflow: hidden;
+      background: #000;
+      container-type: inline-size;
+    }
+
+    .atc-frame img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+    }
+
+    /* The caption is live text on top of one fixed frame; only the words change */
+    .atc-overlay {
+      position: absolute;
+      left: 6.5%;
+      top: 54%;
+      transform: translateY(-50%);
+      display: grid;
+      font-size: 6.4cqw;
+      font-weight: bold;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #fff;
+      text-shadow: 0 0.04em 0.16em rgba(0, 0, 0, 0.6);
+      white-space: nowrap;
+    }
+
+    .atc-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.7em;
+      font-family: Menlo, Consolas, monospace;
+      font-size: 0.75em;
+      color: #9a9a9a;
+    }
+
+    .atc-bar i {
+      color: #ddd;
+    }
+
+    .atc-tracks {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35em;
+    }
+
+    .atc-track {
+      position: relative;
+      height: 1.1em;
+      border-radius: 0.25em;
+    }
+
+    .atc-track--video {
+      background: #5b21b6;
+    }
+
+    .atc-clip {
+      position: absolute;
+      left: 41%;
+      top: 0;
+      width: 9%;
+      height: 100%;
+      border-radius: 0.25em;
+      background: #3b82d6;
+    }
+
+    /* 3 - Variations */
+    .atc-inferred {
+      font-size: 0.92em;
+    }
+
+    .atc-group-label {
+      margin: 0.65em 0 0.25em;
+      font-size: 0.78em;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #9a9a9a;
+    }
+
+    .atc-group-label:first-child {
+      margin-top: 0;
+    }
+
+    .atc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4em;
+    }
+
+    .atc-chip {
+      position: relative;
+      display: inline-block;
+      padding: 0.35em 0.85em;
+      border: 1px solid #3a3a3a;
+      border-radius: 999px;
+      color: #eee;
+      background: #242424;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      user-select: none;
+    }
+
+    .atc-chip:hover {
+      background: #333;
+    }
+
+    .atc-chip:has(input:checked) {
+      border-color: #fff;
+      color: #111;
+      background: #fff;
+    }
+
+    .atc-chip:has(input:focus-visible) {
+      outline: 2px solid #8ab4ff;
+      outline-offset: 2px;
+    }
+
+    /* Show the caption that matches the picked variation (on the video and in the script) */
+    .atc:has(input[value="0"]:checked) [data-v="0"],
+    .atc:has(input[value="1"]:checked) [data-v="1"],
+    .atc:has(input[value="2"]:checked) [data-v="2"],
+    .atc:has(input[value="3"]:checked) [data-v="3"],
+    .atc:has(input[value="4"]:checked) [data-v="4"] {
+      visibility: visible;
+    }
+
+    /* Browsers without :has() simply show the original caption */
+    @supports not selector(:has(*)) {
+      .atc [data-v="0"] {
+        visibility: visible;
+      }
+    }
+
+    /* Tablet: player and variations side by side, script hidden */
+    @media (max-width: 1000px) {
+      .atc-wrap {
+        width: 100%;
+      }
+
+      .atc {
+        grid-template-columns: 52fr 48fr;
+        font-size: clamp(11px, calc(100cqw / 52), 16px);
+      }
+
+      .atc-step--script {
+        display: none;
+      }
+    }
+
+    /* Phone: one column, the frame and the caption chips only */
+    @media (max-width: 600px) {
+      .atc {
+        grid-template-columns: 1fr;
+        gap: 0.6em;
+        font-size: clamp(11px, calc(100cqw / 28), 14px);
+      }
+
+      .atc-label,
+      .atc-inferred,
+      .atc-group-label {
+        display: none;
+      }
+
+      .atc-panel {
+        border-radius: 0.9em;
+      }
+
+      .atc-player {
+        padding: 0.6em;
+      }
+
+      .atc-bar {
+        display: none;
+      }
+
+      /* All five chips flow together in one wrapping row */
+      .atc-variations {
+        padding: 0;
+        background: none;
+        overflow: visible;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.4em;
+      }
+
+      .atc-variations .atc-chips {
+        display: contents;
+      }
+
+      .atc-chip {
+        color: #333;
+        border-color: #ddd;
+        background: #f5f5f5;
+      }
+
+      .atc-chip:hover {
+        background: #eaeaea;
+      }
+
+      .atc-chip:has(input:checked) {
+        border-color: #141414;
+        color: #fff;
+        background: #141414;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- First screen: header, main figure and links (at least one screen tall) -->
+  <div class="hero">
+    <header class="header">
+      <h1 class="title">CapSmith: Contextual Refinement of Additive Text Captions for Video Storytelling</h1>
+
+      <p class="authors">
+        <span class="author"><a href="https://saehuihwang.github.io/" target="_blank">Saehui Hwang</a><sup>1</sup>,</span>
+        <span class="author"><a href="https://jeanpeic.github.io/">Jean-Peïc Chou</a><sup>1</sup>,</span>
+        <span class="author"><a href="https://research.adobe.com/person/anh-truong/" target="_blank">Anh Truong</a><sup>2</sup></span>
+      </p>
+
+      <div class="affiliations">
+        <span><sup>1</sup>Stanford University</span>
+        <span><sup>2</sup>Adobe Research</span>
+      </div>
+
+      <p class="venue">The ACM Conference on Creativity &amp; Cognition (C&amp;C 2026)</p>
+    </header>
+
+    <div class="hero-body">
+      <div class="wide teaser">
+        <div class="atc-wrap">
+          <div class="atc">
+            <section class="atc-step atc-step--script" aria-label="Generated script">
+              <p class="atc-label"><span class="atc-num" aria-hidden="true"></span>Generated script from a rough cut</p>
+              <div class="atc-panel atc-script">
+                <div class="atc-script-inner">
+                  <p class="atc-scene">SCENE 1 - INT. KITCHEN - MORNING</p>
+                  <p class="atc-action">A man presents his morning routine.</p>
+                  <p class="atc-cue"><small>00:14 - 00:38</small>MAN<span class="atc-mood">delighted</span></p>
+                  <p class="atc-lines">
+                    Morning, everyone. I just rolled out of bed <span class="atc-pause">....</span> I’m still half-asleep.
+                    My cat woke me up earlier than I wanted
+                    <span class="atc-pill" aria-label="Caption anchored in the pause"><span data-v="0">whatchadoin?</span><span data-v="1">you busy? 👀</span><span data-v="2">sup hooman</span><span data-v="3">attention pls</span><span data-v="4">don’t mind me</span></span>
+                    There you are. <span class="atc-pause">...</span> Wanna say hi to the camera? [Laughter]
+                    <span class="atc-pause">..</span> Today is a big day because we’re picking up Woody and Jessie, two of my closest friends who’ve never been to New York. <span class="atc-pause">........</span> I don’t think
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section class="atc-step atc-step--player" aria-label="Video with the caption">
+              <p class="atc-label"><span class="atc-num" aria-hidden="true"></span>User-initiated ATC anchored in the script</p>
+              <div class="atc-panel atc-player">
+                <div class="atc-frame">
+                  <img src="images/atc-frame.webp" width="616" height="347" alt="A hand petting a black and white cat in front of a pink plaid bag.">
+                  <p class="atc-overlay" aria-live="polite"><span data-v="0">whatchadoin?</span><span data-v="1">you busy? 👀</span><span data-v="2">sup hooman</span><span data-v="3">attention pls</span><span data-v="4">don’t mind me</span></p>
+                </div>
+                <div class="atc-bar" aria-hidden="true"><i class="fas fa-play"></i>02:31:72 / 05:47:95<span class="atc-tracks"><span class="atc-track atc-track--video"></span><span class="atc-track"><span class="atc-clip"></span></span></span></div>
+              </div>
+            </section>
+
+            <section class="atc-step atc-step--variations" aria-label="Caption variations">
+              <p class="atc-label"><span class="atc-num" aria-hidden="true"></span>Context and intention aligned ATC variations</p>
+              <div class="atc-panel atc-variations" role="radiogroup" aria-label="Pick a caption to see it on the video">
+                <p class="atc-group-label">Inferred context</p>
+                <p class="atc-inferred"><strong>Subject:</strong> Cat</p>
+                <p class="atc-group-label">Inferred intention</p>
+                <p class="atc-inferred">Add the cat’s imagined inner thought for comedic effect during the pause</p>
+                <p class="atc-group-label">User initiated ATC</p>
+                <div class="atc-chips">
+                  <label class="atc-chip"><input class="sr-only" type="radio" name="atc" value="0" checked>whatchadoin?</label>
+                </div>
+                <p class="atc-group-label">ATC Variations</p>
+                <div class="atc-chips">
+                  <label class="atc-chip"><input class="sr-only" type="radio" name="atc" value="1">you busy? 👀</label>
+                  <label class="atc-chip"><input class="sr-only" type="radio" name="atc" value="2">sup hooman</label>
+                  <label class="atc-chip"><input class="sr-only" type="radio" name="atc" value="3">attention pls</label>
+                  <label class="atc-chip"><input class="sr-only" type="radio" name="atc" value="4">don’t mind me</label>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div class="links">
+        <a href="https://dl.acm.org/doi/pdf/10.1145/3803784.3807559"><i class="fas fa-file-pdf"></i>Paper</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="overview">
+      <h2 class="section-heading">Overview</h2>
+      <p>Additive Text Captions (ATC) are powerful storytelling devices that extend video narratives by progressing story (“meanwhile...”), focusing attention (“HUGE!”), and providing unspoken context (“crashing”). ATC authoring is difficult because it requires balancing creative decisions (word choice, tone, etc.) against practical constraints (timing, readability, visual harmony). Current video-editing interfaces treat text as timeline-bound assets, prioritizing temporal manipulation over narrative function. While LLMs can support creative writing, our formative study (n=8) showed creators resisted LLMs that write ATCs from scratch, citing control and authenticity concerns, but wanted help refining drafts. We designed CapSmith, an ATC-authoring system that features (1) a script panel that externalizes narrative structure and (2) a variation-from-example workflow that proposes variants grounded in inferred intent and context. A comparative study (n=10) showed that the script panel contextualized ATCs against the narrative and that variation-from-example workflow supported refinement without requiring creators to articulate tacit intent while preserving authorship.</p>
+    </section>
+
+    <section class="bibtex">
+      <h2 class="section-heading">BibTeX</h2>
+      <pre><code>@inproceedings{hwang2026capsmith,
+  title={CapSmith: Contextual Refinement of Additive Text Captions for Video Storytelling},
+  author={Hwang, Saehui and Chou, Jean-Pe{\"\i}c and Truong, Anh},
+  booktitle={Proceedings of the 2026 Conference on Creativity and Cognition},
+  pages={608--623},
+  year={2026},
+  doi={10.1145/3803784.3807559}
+}</code></pre>
+    </section>
+  </main>
+</body>
+
+</html>

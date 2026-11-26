@@ -6,7 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
-  <link rel="icon" href="assets/icon/logo.png" type="image/png">
+  <link rel="icon" href="assets/icon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icon/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="assets/icon/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
   <meta name="google-site-verification" content="FITDfDsAF7NKq86UPgQWmm8yw4aMy4g2NPSycm_h2hM" />
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
 
@@ -15,7 +18,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="#f5f5f5">
   <title>Jean-Peïc Chou</title>
   <meta name="title" content="Jean-Peïc Chou">
-  <meta name="description" content="Jean-Peïc Chou's personal website. PhD Student in Computer Science at Stanford University and Tech Curator at the Busan International Film Festival.">
+  <meta name="description" content="Jean-Peïc Chou's personal website. PhD Student in Computer Science at Stanford University.">
   <meta name="keywords"
     content="Jean-Peïc Chou, Jean-Peïc Chou personal website, Jean-Peïc Chou Stanford, Jean Peic Chou, jeanpeic, stanford phd student, computer science stanford, film technology researcher, cinema technology, busan international film festival, tech curator, computational storytelling, AI in cinema, videographer, filmmaker, stanford researcher">
   <meta name="robots" content="index, follow, noimageindex">
@@ -30,14 +33,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jeanpeic.github.io/">
   <meta property="og:title" content="Jean-Peïc Chou">
-  <meta property="og:description" content="Jean-Peïc Chou personal website. PhD Student in Computer Science at Stanford University and Tech Curator at the Busan International Film Festival, exploring the intersection of technology and cinema.">
+  <meta property="og:description" content="Jean-Peïc Chou personal website. PhD Student in Computer Science at Stanford University exploring the intersection of technology and cinema.">
   <meta property="og:image" content="https://jeanpeic.github.io/assets/icon/logo.png">
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://jeanpeic.github.io/">
   <meta property="twitter:title" content="Jean-Peïc Chou">
-  <meta property="twitter:description" content="Jean-Peïc Chou personal website. PhD Student in Computer Science at Stanford University and Tech Curator at the Busan International Film Festival, exploring the intersection of technology and cinema.">
+  <meta property="twitter:description" content="Jean-Peïc Chou personal website. PhD Student in Computer Science at Stanford University exploring the intersection of technology and cinema.">
   <meta property="twitter:image" content="https://jeanpeic.github.io/assets/icon/logo.png">
   
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -54,17 +57,13 @@
     "givenName": "Jean-Peïc",
     "familyName": "Chou",
     "alternateName": ["JP", "Jean Peic Chou", "jeanpeic"],
-    "description": "PhD Student in Computer Science at Stanford University and Tech Curator at the Busan International Film Festival",
-    "jobTitle": ["PhD Student", "Tech Curator", "Researcher"],
+    "description": "PhD Student in Computer Science at Stanford University",
+    "jobTitle": ["PhD Student", "Researcher"],
     "worksFor": [
       {
         "@type": "Organization",
         "name": "Stanford University",
         "department": "Computer Science"
-      },
-      {
-        "@type": "Organization", 
-        "name": "Busan International Film Festival"
       }
     ],
     "knowsAbout": ["Computer Science", "Film Technology", "Cinema Research", "Computational Storytelling", "AI in Cinema", "Videography"],
@@ -72,7 +71,7 @@
     "mainEntityOfPage": "https://jeanpeic.github.io/",
     "sameAs": [
       "https://virtualfilmstudio.github.io/projects/scriptviz/",
-      "https://jeanpeic.github.io/talestream-website/"
+      "https://jeanpeic.github.io/talestream/"
     ]
   }
   </script>
@@ -131,6 +130,10 @@
       border-bottom-color: transparent;
       background-color: rgba(0, 0, 0, 0.9);
     }
+
+    .videography-link i {
+      margin-right: 0.2em;
+    }
     
     .hero-section {
       height: 100vh;
@@ -149,7 +152,7 @@
       align-items: center;
       width: 100%;
       margin-bottom: 0;
-      margin-top: -20px;
+      margin-top: -80px;
     }
     
     .name-image {
@@ -176,11 +179,12 @@
     .bio-text {
       font-size: 19px;
       line-height: 1.8;
-      margin-bottom: 40px;
+      margin-bottom: 56px;
     }
     
     .bio-text p {
       margin-bottom: 20px;
+      text-align: justify;
     }
     
     .bio-text p:last-child {
@@ -306,7 +310,7 @@
     }
     
     .arrow-icon {
-      width: 24px;
+      width: 28px;
       height: auto;
       margin-top: 5px;
     }
@@ -315,7 +319,7 @@
       width: 100%;
       overflow: hidden;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
     }
     
     .banner-image {
@@ -331,7 +335,7 @@
     }
     
     .workplace-image {
-      width: 400px;
+      width: 342px;
       height: auto;
       display: block;
     }
@@ -343,17 +347,36 @@
       margin-bottom: 0px;
       margin-top: -35px;
     }
+
+    .bio-section > .comment-section {
+      margin-top: -55px;
+    }
     
     .comment-container {
       position: relative;
-      left: 54%;
+      left: min(calc(54% + 70px), calc(100% + 30vw - 332px)); /* keeps 16px from the screen edge */
       transform: translateX(0);
     }
     
     .comment-image {
-      width: 370px;
+      width: 316px;
       height: auto;
       display: block;
+    }
+
+    /* "This is what I mostly do these days" */
+    .research-comment .comment-container {
+      left: max(calc(50% - 437px), calc(12px - 30vw));
+    }
+
+    .research-comment .comment-image {
+      width: 397px;
+    }
+
+    /* The comments are shifted sideways; stop their boxes from widening the page on phones */
+    .bio-section,
+    .research-section {
+      overflow-x: clip;
     }
     
     @media (max-width: 1280px) {
@@ -372,6 +395,14 @@
 
       .research-section {
         padding: 10px 20vw 35px;
+      }
+
+      .research-comment .comment-container {
+        left: max(calc(50% - 437px), calc(12px - 20vw));
+      }
+
+      .bio-section .comment-container {
+        left: min(calc(54% + 70px), calc(100% + 20vw - 332px));
       }
     }
 
@@ -411,7 +442,7 @@
       .bio-text {
         font-size: 16px;
         line-height: 1.8;
-        margin-bottom: 40px;
+        margin-bottom: 52px;
       }
       
       .nickname {
@@ -428,7 +459,7 @@
       .scroll-indicator i,
       .arrow-icon {
         font-size: 16px;
-        width: 20px;
+        width: 23px;
       }
       
       .workplace-section {
@@ -436,7 +467,7 @@
       }
       
       .workplace-image {
-        width: 54%;
+        width: 46.5%;
       }
       
       .comment-section {
@@ -445,7 +476,19 @@
       }
       
       .comment-image {
+        width: 46.5%;
+      }
+
+      .bio-section .comment-container {
+        left: min(calc(54% + 20px), calc(53.5% + 10vw - 14px));
+      }
+
+      .research-comment .comment-image {
         width: 54%;
+      }
+
+      .research-comment .comment-container {
+        left: max(-2.6%, calc(12px - 10vw));
       }
       
       .research-section {
@@ -478,8 +521,7 @@
       <h1 style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">Jean-Peïc Chou</h1>
       <img src="assets/scribbles/jeanpeic.png" alt="Jean-Peïc Chou" class="name-image">
       <div class="tagline">
-        <h1 style="font-size: inherit; font-weight: inherit; margin: 0; line-height: inherit;">PhD student in Computer Science at Stanford</h1>
-        <h1 style="font-size: inherit; font-weight: inherit; margin: 0; line-height: inherit;">& Tech Curator at the Busan International Film Festival</h1>
+        <h1 style="font-size: inherit; font-weight: inherit; margin: 0; line-height: inherit;">PhD candidate in Computer Science at Stanford</h1>
       </div>
     </div>
     <div class="nickname">*I also go by JP</div>
@@ -506,14 +548,48 @@
     
     <div class="bio-text">
       <h2 class="bio-heading">Is cinema dead?</h2>
-      <p>New tools give us new ways to tell and experience stories, and I wonder what the future of cinema might look like. Hopefully, it's a future where more people can tell their own stories. Where those stories are shared, valued, and maybe even help us reimagine the world around us.</p>
+      <p>New tools give us new ways to tell and experience stories, and I wonder what the future of cinema might look like. I'm hoping for a future where more people can tell their own stories. A future where those stories are shared and valued, and maybe even help us reimagine the world around us.</p>
       <p>My research with <a href="https://graphics.stanford.edu/~maneesh/" target="_blank">Prof. Maneesh Agrawala</a> and <a href="https://cogtoolslab.github.io/about.html" target="_blank">Prof. Judith Fan</a> aims to nudge cinema in this direction, ever so slightly. More broadly, I'm interested in creating spaces where the worlds of technology and film can meet and discuss these things.</p>
     </div>
   </div>
   
   <div class="research-section">
-    <h2 class="research-heading">Previous research work</h2>
+    <div class="comment-section research-comment">
+      <div class="comment-container">
+        <img src="assets/scribbles/mostly.png" alt="This is what I mostly do these days" class="comment-image">
+      </div>
+    </div>
+    <h2 class="research-heading">Research work</h2>
     <ul class="publication-list">
+      <li class="publication">
+        <div class="publication-title"> Providing Rapid Design Feedback for 3D Obstacle Course Games Using Constrained Solvability Queries </div>
+        <div class="publication-authors">Zander Majercik, Sharon Zhang, William Wang, Tejan Karmali, Fangjun Zhou, Yucheng Yuan, Jean-Peïc Chou, Maneesh Agrawala, Kayvon Fatahalian</div>
+        <div class="publication-venue">SIGGRAPH Asia 2026</div>
+        <div class="publication-links">
+          <a href="https://arxiv.org/abs/2609.36225" target="_blank">[paper]</a>
+          <a href="https://zandermajercik.github.io/interactive-obstacle-course-feedback/" target="_blank">[project]</a>
+          <a href="https://github.com/ZanderMajercik/obby-solvability" target="_blank">[code]</a>
+        </div>
+      </li>
+      <li class="publication">
+        <div class="publication-title"> What makes an action sequence enjoyable to watch? </div>
+        <div class="publication-authors">Jean-Peïc Chou, Kristine Zheng, Junyi Chu, Maneesh Agrawala, Judith Fan</div>
+        <div class="publication-venue">CogSci 2026</div>
+        <div class="publication-links">
+          <a href="https://cogtoolslab.github.io/pdf/chou_cogsci_2026.pdf" target="_blank">[paper]</a>
+          <a href="https://cogtoolslab.github.io/enjoyable-action-sequences-cogsci26/" target="_blank">[project]</a>
+          <a href="https://github.com/cogtoolslab/enjoyable-action-sequences-cogsci26/" target="_blank">[code]</a>
+        </div>
+      </li>
+      <li class="publication">
+        <div class="publication-title">Capsmith: Contextual Refinement of Additive Text Captions for Video Storytelling</div>
+        <div class="publication-authors">Saehui Hwang, Jean-Peïc Chou, Anh Truong</div>
+        <div class="publication-venue">C&C 2026</div>
+        <div class="publication-links">
+          <a href="https://dl.acm.org/doi/10.1145/3803784.3807559" target="_blank">[paper]</a>
+          <a href="https://jeanpeic.github.io/capsmith/" target="_blank">[project]</a>
+        </div>
+      </li>
       <li class="publication">
         <div class="publication-title">ScriptViz: A Visualization Tool to Aid Scriptwriting based on a Large Movie Database</div>
         <div class="publication-authors">Anyi Rao, Jean-Peïc Chou, Maneesh Agrawala</div>
@@ -521,7 +597,6 @@
         <div class="publication-links">
           <a href="https://dl.acm.org/doi/abs/10.1145/3654777.3676402" target="_blank">[paper]</a>
           <a href="https://virtualfilmstudio.github.io/projects/scriptviz/" target="_blank">[project]</a>
-          <a href="https://arxiv.org/abs/2410.03224" target="_blank">[arxiv]</a>
         </div>
       </li>
       <li class="publication">
@@ -530,21 +605,7 @@
         <div class="publication-venue">UIST 2023</div>
         <div class="publication-links">
           <a href="https://dl.acm.org/doi/abs/10.1145/3586183.3606807" target="_blank">[paper]</a>
-          <a href="https://jeanpeic.github.io/talestream-website/" target="_blank">[project]</a>
-        </div>
-      </li><li class="publication">
-        <div class="publication-title">Computational tracking of head pose through 500 years of fine-art portraiture</div>
-        <div class="publication-authors">Jean-Peïc Chou, David Stork</div>
-        <div class="publication-venue">CVAA 2023</div>
-        <div class="publication-links">
-          <a href="https://library.imaging.org/ei/articles/35/13/CVAA-211" target="_blank">[paper]</a>
-        </div>
-      </li><li class="publication">
-        <div class="publication-title">Structures in Tropes Networks: Toward a Formal Story Grammar</div>
-        <div class="publication-authors">Jean-Peïc Chou, Marc Christie</div>
-        <div class="publication-venue">ICCC 2021</div>
-        <div class="publication-links">
-          <a href="https://inria.hal.science/hal-03777738/" target="_blank">[paper]</a>
+          <a href="https://jeanpeic.github.io/talestream/" target="_blank">[project]</a>
         </div>
       </li>
     </ul>

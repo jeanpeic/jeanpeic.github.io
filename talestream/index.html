@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaleStream: Supporting Story Ideation with Trope Knowledge</title>
+  <meta name="description" content="TaleStream (UIST 2023): a canvas system that uses tropes as building blocks of stories while providing steerable suggestions of story ideas in the form of tropes.">
+  <link rel="canonical" href="https://jeanpeic.github.io/talestream/">
+  <link rel="icon" href="TS-logo.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="TS-apple-touch.png">
+  <meta name="theme-color" content="#ffffff">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jeanpeic.github.io/talestream/">
+  <meta property="og:title" content="TaleStream: Supporting Story Ideation with Trope Knowledge">
+  <meta property="og:description" content="UIST 2023. A canvas system that uses tropes as building blocks of stories while providing steerable suggestions of story ideas in the form of tropes.">
+  <meta property="og:image" content="https://jeanpeic.github.io/talestream/images/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "TaleStream: Supporting Story Ideation with Trope Knowledge",
+    "alternateName": "TaleStream",
+    "description": "A canvas system that uses tropes as building blocks of stories while providing steerable suggestions of story ideas in the form of tropes.",
+    "url": "https://jeanpeic.github.io/talestream/",
+    "image": "https://jeanpeic.github.io/talestream/images/cover.png",
+    "datePublished": "2023",
+    "sameAs": "https://doi.org/10.1145/3586183.3606807",
+    "isPartOf": "Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology (UIST 2023)",
+    "author": [
+      { "@type": "Person", "name": "Jean-Peïc Chou", "url": "https://jeanpeic.github.io/" },
+      { "@type": "Person", "name": "Alexa Siu", "url": "https://alexasiu.com/" },
+      { "@type": "Person", "name": "Nedim Lipka" },
+      { "@type": "Person", "name": "Ryan Rossi", "url": "https://ryanrossi.com/" },
+      { "@type": "Person", "name": "Franck Dernoncourt" },
+      { "@type": "Person", "name": "Maneesh Agrawala", "url": "https://graphics.stanford.edu/~maneesh/" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+
+  <!-- Interactive board: CSS lays it out (works without JS); board.js adds dragging and removing -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="board.js" defer></script>
+
+  <!-- Shared project-page styles (header, authors, chips, text column, BibTeX) -->
+  <link rel="stylesheet" href="../src/project.css">
+
+  <!-- Interactive story board -->
+  <style>
+    /* The board shrinks so the header, board and links fit on the first screen */
+    .board-wrap {
+      position: relative;
+      container-type: inline-size;
+      margin: 0 auto;
+      width: min(93%, max(447px, calc((83vh - 275px) * 2.08)));
+      width: min(93%, max(447px, calc((83svh - 275px) * 2.08)));
+    }
+
+    /* Sized in em; 1em = 1/82 of the board width, so it scales as one piece */
+    .board {
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
+      width: 100%;
+      aspect-ratio: 1230 / 550;
+      font-size: 10px;
+      font-size: calc(100cqw / 82);
+      line-height: 1.15;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .card {
+      position: absolute;
+      left: calc(var(--x) * 1%);
+      top: calc(var(--y) * 1%);
+      width: 14.667em;
+      padding: 0.667em;
+      background: #fff;
+      border-top: 0.467em solid var(--color);
+      border-radius: 0.333em;
+      box-shadow: 0.133em 0.133em 0.6em rgba(0, 0, 0, 0.2);
+      text-align: center;
+      color: #333;
+    }
+
+    .board .card[hidden] {
+      display: none;
+    }
+
+    .js .card {
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .card.is-dragging {
+      cursor: grabbing;
+      box-shadow: 0.267em 0.4em 1.2em rgba(0, 0, 0, 0.25);
+    }
+
+    .card p {
+      margin: 1em 0;
+    }
+
+    .card-title {
+      font-weight: bold;
+    }
+
+    .card--title .card-title {
+      font-size: 1.333em;
+      margin: 0.4em 0;
+    }
+
+    .card-type {
+      position: absolute;
+      left: 0.467em;
+      top: 0.333em;
+      width: 1.2em;
+      height: 1.2em;
+      opacity: 0.5;
+    }
+
+    .card-tools {
+      position: absolute;
+      top: -1em;
+      right: -0.667em;
+      display: flex;
+      gap: 0.133em;
+      opacity: 0.85;
+      transition: opacity 0.2s ease;
+    }
+
+    .card:hover .card-tools,
+    .card:focus-within .card-tools {
+      opacity: 1;
+    }
+
+    .tool {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.733em;
+      height: 1.467em;
+      padding: 0;
+      font: inherit;
+      color: #333;
+      background: #efefef;
+      border: max(1px, 0.067em) solid #b1b1b1;
+      border-radius: 0.2em;
+      cursor: pointer;
+    }
+
+    .tool:hover {
+      background: #e1e1e1;
+    }
+
+    .tool svg {
+      width: 0.867em;
+      height: 0.867em;
+    }
+
+    /* Touch screens: a larger invisible tap area around each small button */
+    @media (pointer: coarse) {
+      .tool {
+        position: relative;
+      }
+
+      .tool::before {
+        content: "";
+        position: absolute;
+        inset: -9px -2px;
+      }
+    }
+
+    /* Without JS cards can't be removed, so hide those controls */
+    html:not(.js) [data-remove] {
+      display: none;
+    }
+
+    .card:focus-visible,
+    .tool:focus-visible {
+      outline: 2px solid #333;
+      outline-offset: 2px;
+    }
+
+    .poster {
+      position: absolute;
+      left: 2em;
+      top: 3.267em;
+      width: 10.667em;
+      height: auto;
+      border-radius: 0.133em;
+      box-shadow: 0 0.133em 0.5em rgba(0, 0, 0, 0.25);
+      -webkit-user-drag: none;
+    }
+
+    @media (max-width: 768px) {
+      .board-wrap {
+        width: min(100%, max(268px, calc((100vh - 400px) * 2.2364)));
+        width: min(100%, max(268px, calc((100svh - 400px) * 2.2364)));
+      }
+    }
+
+    /* Three layouts: desktop (> 1000px), tablet and phone (<= 600px).
+       data-show lists the layouts a card appears in. Positions:
+         desktop        --x / --y    in % of the board
+         tablet, phone  --mx / --my, --sx / --sy
+                        x from the board's left (0) to right (100) edge, y in em */
+    @media not all and (max-width: 1000px) {
+      .card:not([data-show~="desktop"]) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .board-wrap {
+        width: 100%;
+      }
+
+      .board {
+        width: 100%;
+        aspect-ratio: auto;
+        height: calc(var(--tablet-h, 25) * 1em);
+        font-size: 10px;
+        font-size: clamp(8px, calc(4.7px + 1.13cqw), 10.8px);
+      }
+
+      .card {
+        left: calc((100% - 14.667em) * var(--mx, 0) / 100);
+        top: calc(var(--my, 0) * 1em);
+      }
+
+      .card:not([data-show~="tablet"]) {
+        display: none;
+      }
+
+      .poster {
+        left: 4.4em;
+        width: 5.867em;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .board {
+        height: calc(var(--phone-h, 27) * 1em);
+      }
+
+      .card {
+        left: calc((100% - 14.667em) * var(--sx, 0) / 100);
+        top: calc(var(--sy, 0) * 1em);
+      }
+
+      .card[data-show~="phone"] {
+        display: block;
+      }
+
+      .card:not([data-show~="phone"]) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Icons for the story board -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4h18l-7 8.2V19l-4 2v-8.8z"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v4.5h-1.6l-.6-2.5h-4.3v12.6l2.2.7V21H8.3v-1.7l2.2-.7V6H6.2l-.6 2.5H4z"/></symbol>
+    <symbol id="i-trope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2c0 5 10 5 10 10S7 17 7 22"/><path d="M17 2c0 5-10 5-10 10s10 5 10 10"/><path d="M8.5 3.5h7M8.5 20.5h7M8.5 12h7"/></g></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M8.5 3 12 7l3.5-4"/></g></symbol>
+  </svg>
+
+  <!-- First screen: header, main figure and links (at least one screen tall) -->
+  <div class="hero">
+    <header class="header">
+      <h1 class="title">TaleStream: Supporting Story Ideation with Trope Knowledge</h1>
+
+      <p class="authors">
+        <span class="author"><a href="https://jeanpeic.github.io/">Jean-Peïc Chou</a><sup>1</sup>,</span>
+        <span class="author"><a href="https://alexasiu.com/" target="_blank">Alexa Siu</a><sup>2</sup>,</span>
+        <span class="author"><a href="https://research.adobe.com/person/nedim-lipka/" target="_blank">Nedim Lipka</a><sup>2</sup>,</span>
+        <span class="author"><a href="https://ryanrossi.com/" target="_blank">Ryan Rossi</a><sup>2</sup>,</span>
+        <span class="author"><a href="https://research.adobe.com/person/franck-dernoncourt/" target="_blank">Franck Dernoncourt</a><sup>2</sup>,</span>
+        <span class="author"><a href="https://graphics.stanford.edu/~maneesh/" target="_blank">Maneesh Agrawala</a><sup>1,3</sup></span>
+      </p>
+
+      <div class="affiliations">
+        <span><sup>1</sup>Stanford University</span>
+        <span><sup>2</sup>Adobe Research</span>
+        <span><sup>3</sup>Roblox</span>
+      </div>
+
+      <p class="venue">The ACM Symposium on User Interface Software and Technology (UIST 2023)</p>
+    </header>
+
+    <div class="hero-body">
+      <div class="wide teaser">
+        <div class="board-wrap">
+          <div class="board" style="--tablet-h: 24.2; --phone-h: 23.1" role="group" aria-label="Example TaleStream story board" aria-describedby="board-help">
+            <p id="board-help" class="sr-only">Drag the cards anywhere on the page. With a keyboard, focus a card, use the arrow keys to move it and Delete to remove it. Search and info buttons open TV Tropes in a new tab.</p>
+
+            <article class="card card--title" tabindex="0" aria-label="Title: Alien Dreams" data-show="desktop"
+              style="--color: #5300EB; --x: 15.285; --y: 4.182">
+              <svg class="card-type" aria-hidden="true"><use href="#i-text"/></svg>
+              <p class="card-title">Alien Dreams</p>
+              <div class="card-tools">
+                <a class="tool" href="https://tvtropes.org/pmwiki/search_result.php?q=Alien+Dreams&amp;search_type=article&amp;page_type=all" target="_blank" rel="noopener" title="Search" aria-label="Search TV Tropes for Alien Dreams"><svg aria-hidden="true"><use href="#i-search"/></svg></a>
+                <button class="tool" type="button" data-remove title="Remove" aria-label="Remove Alien Dreams"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </article>
+
+            <article class="card" tabindex="0" aria-label="Trope: Starfish Aliens" data-show="desktop tablet phone"
+              style="--color: #1273DE; --x: 9.675; --y: 25.636; --mx: 18.307; --my: 0.667; --sx: 3.706; --sy: 5.523">
+              <svg class="card-type" aria-hidden="true"><use href="#i-trope"/></svg>
+              <p class="card-title">Starfish Aliens</p>
+              <p>Really alien aliens.</p>
+              <div class="card-tools">
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/StarfishAliens" target="_blank" rel="noopener" title="Search" aria-label="Search Starfish Aliens on TV Tropes"><svg aria-hidden="true"><use href="#i-search"/></svg></a>
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/StarfishAliens" target="_blank" rel="noopener" title="Info" aria-label="Starfish Aliens on TV Tropes"><svg aria-hidden="true"><use href="#i-info"/></svg></a>
+                <button class="tool" type="button" data-remove title="Remove" aria-label="Remove Starfish Aliens"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </article>
+
+            <article class="card" tabindex="0" aria-label="Trope: Human Disguise" data-show="desktop tablet phone"
+              style="--color: #1273DE; --x: 25.203; --y: 33.818; --mx: 3.787; --my: 9.069; --sx: 28.367; --sy: 13.669">
+              <svg class="card-type" aria-hidden="true"><use href="#i-trope"/></svg>
+              <p class="card-title">Human Disguise</p>
+              <p>A non-human disguises themselves as a human.</p>
+              <div class="card-tools">
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/HumanDisguise" target="_blank" rel="noopener" title="Search" aria-label="Search Human Disguise on TV Tropes"><svg aria-hidden="true"><use href="#i-search"/></svg></a>
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/HumanDisguise" target="_blank" rel="noopener" title="Info" aria-label="Human Disguise on TV Tropes"><svg aria-hidden="true"><use href="#i-info"/></svg></a>
+                <button class="tool" type="button" data-remove title="Remove" aria-label="Remove Human Disguise"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </article>
+
+            <article class="card card--film" tabindex="0" aria-label="Film: Avatar" data-show="desktop"
+              style="--color: #008B02; --x: 1.789; --y: 49.818">
+              <svg class="card-type" aria-hidden="true"><use href="#i-film"/></svg>
+              <p class="card-title">Avatar</p>
+              <img class="poster" src="images/poster-avatar.webp" width="320" height="404" alt="Avatar poster" draggable="false">
+              <div class="card-tools">
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Film/Avatar" target="_blank" rel="noopener" title="Category" aria-label="Avatar tropes on TV Tropes"><svg aria-hidden="true"><use href="#i-filter"/></svg></a>
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Film/Avatar" target="_blank" rel="noopener" title="Info" aria-label="Avatar on TV Tropes"><svg aria-hidden="true"><use href="#i-info"/></svg></a>
+                <button class="tool" type="button" data-remove title="Remove" aria-label="Remove Avatar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </article>
+
+            <article class="card" tabindex="0" aria-label="Trope: First Contact" data-show="desktop"
+              style="--color: #1273DE; --x: 32.846; --y: 61.455">
+              <svg class="card-type" aria-hidden="true"><use href="#i-trope"/></svg>
+              <p class="card-title">First Contact</p>
+              <p>Humanity encounters an intelligent alien species for the first time.</p>
+              <div class="card-tools">
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/FirstContact" target="_blank" rel="noopener" title="Search" aria-label="Search First Contact on TV Tropes"><svg aria-hidden="true"><use href="#i-search"/></svg></a>
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/FirstContact" target="_blank" rel="noopener" title="Info" aria-label="First Contact on TV Tropes"><svg aria-hidden="true"><use href="#i-info"/></svg></a>
+                <button class="tool" type="button" data-remove title="Remove" aria-label="Remove First Contact"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </article>
+
+            <article class="card" tabindex="0" aria-label="Text: Falls in love with another specie?" data-show="desktop"
+              style="--color: #DB3E00; --x: 62.602; --y: 13.455; --mx: 60; --my: 1">
+              <svg class="card-type" aria-hidden="true"><use href="#i-text"/></svg>
+              <p>Falls in love with another specie?</p>
+              <div class="card-tools">
+                <a class="tool" href="https://tvtropes.org/pmwiki/search_result.php?q=Falls+in+love+with+another+specie%3F&amp;search_type=article&amp;page_type=all" target="_blank" rel="noopener" title="Search" aria-label="Search TV Tropes for Falls in love with another specie?"><svg aria-hidden="true"><use href="#i-search"/></svg></a>
+                <button class="tool" type="button" data-remove title="Remove" aria-label="Remove Falls in love with another specie?"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </article>
+
+            <article class="card card--film" tabindex="0" aria-label="Film: Blade Runner 2049" data-show="desktop tablet phone"
+              style="--color: #DB3E00; --x: 81.301; --y: 8.182; --mx: 96.3; --my: 8.566; --sx: 97.048; --sy: 8.406">
+              <svg class="card-type" aria-hidden="true"><use href="#i-film"/></svg>
+              <p class="card-title">Blade Runner 2049</p>
+              <img class="poster" src="images/poster-blade-runner-2049.webp" width="320" height="476" alt="Blade Runner 2049 poster" draggable="false">
+              <div class="card-tools">
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Film/BladeRunner2049" target="_blank" rel="noopener" title="Category" aria-label="Blade Runner 2049 tropes on TV Tropes"><svg aria-hidden="true"><use href="#i-filter"/></svg></a>
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Film/BladeRunner2049" target="_blank" rel="noopener" title="Info" aria-label="Blade Runner 2049 on TV Tropes"><svg aria-hidden="true"><use href="#i-info"/></svg></a>
+                <button class="tool" type="button" data-remove title="Remove" aria-label="Remove Blade Runner 2049"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </article>
+
+            <article class="card" tabindex="0" aria-label="Trope: Interspecies Romance" data-show="desktop tablet"
+              style="--color: #FCCB00; --x: 56.341; --y: 46.727; --mx: 52.404; --my: 14.853">
+              <svg class="card-type" aria-hidden="true"><use href="#i-trope"/></svg>
+              <p class="card-title">Interspecies Romance</p>
+              <p>Romance between different species.</p>
+              <div class="card-tools">
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/InterspeciesRomance" target="_blank" rel="noopener" title="Search" aria-label="Search Interspecies Romance on TV Tropes"><svg aria-hidden="true"><use href="#i-search"/></svg></a>
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/InterspeciesRomance" target="_blank" rel="noopener" title="Info" aria-label="Interspecies Romance on TV Tropes"><svg aria-hidden="true"><use href="#i-info"/></svg></a>
+                <button class="tool" type="button" data-remove title="Remove" aria-label="Remove Interspecies Romance"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </article>
+
+            <article class="card" tabindex="0" aria-label="Trope: Humanity Is Infectious" data-show="desktop tablet phone"
+              style="--color: #DB3E00; --x: 65.203; --y: 65.636; --mx: 69.293; --my: 2.135; --sx: 80.558; --sy: -0.034">
+              <svg class="card-type" aria-hidden="true"><use href="#i-trope"/></svg>
+              <p class="card-title">Humanity Is Infectious</p>
+              <p>A non-human entity develops human-like qualities from hanging around humans.</p>
+              <div class="card-tools">
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/HumanityIsInfectious" target="_blank" rel="noopener" title="Search" aria-label="Search Humanity Is Infectious on TV Tropes"><svg aria-hidden="true"><use href="#i-search"/></svg></a>
+                <a class="tool" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/HumanityIsInfectious" target="_blank" rel="noopener" title="Info" aria-label="Humanity Is Infectious on TV Tropes"><svg aria-hidden="true"><use href="#i-info"/></svg></a>
+                <button class="tool" type="button" data-remove title="Remove" aria-label="Remove Humanity Is Infectious"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="links">
+        <a href="paper.pdf"><i class="fas fa-file-pdf"></i>Paper</a>
+        <a href="https://youtu.be/-7SjPk5IfQo"><i class="fas fa-video"></i>Video</a>
+        <a href="https://tvtropes.org/"><i class="fas fa-tv"></i>TV Tropes</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="overview">
+      <h2 class="section-heading">Overview</h2>
+      <p>Story ideation is a critical part of the story-writing process. It is challenging to support computationally due to its exploratory and subjective nature. Tropes, which are recurring narrative elements across stories, are essential in stories as they shape the structure of narratives and our understanding of them. In this paper, we propose to use tropes as an intermediate representation of stories to approach story ideation. We present TaleStream, a canvas system that uses tropes as building blocks of stories while providing steerable suggestions of story ideas in the form of tropes. Our trope suggestion methods leverage data from the tvtropes.org wiki. We find that 97% of the time, trope suggestions generated by our methods provide better story ideation materials than random tropes. Our system evaluation suggests that TaleStream can support writers' creative flow and greatly facilitates story development. Tropes, as a rich lexicon of narratives with available examples, play a key role in TaleStream and hold promise for story-creation support systems.</p>
+    </section>
+
+    <figure>
+      <div class="wide">
+        <img src="images/cover.png" width="2000" height="584" loading="lazy"
+          alt="TaleStream pipeline: suggestion inputs (a trope and a text card) feed trope knowledge from tvtropes.org, which produces trope suggestions that the user adds to a story canvas.">
+      </div>
+      <figcaption><strong>Figure 1.</strong> Our system allows users to generate story ideas by providing a set of inputs, which can include tropes and text, e.g., the <em>Starfish Aliens</em> trope and "Falling in love?" (left). Leveraging trope knowledge extracted from tvtropes.org, our suggestion algorithm automatically surfaces relevant tropes as story ideas with additional information (middle). Users can add some of these suggestions to their canvas, e.g., <em>Humanity is Infectious</em> and <em>Interspecies Romance</em> (right). Through iteration with the system, users can ideate and develop their stories.</figcaption>
+    </figure>
+
+    <section class="bibtex">
+      <h2 class="section-heading">BibTeX</h2>
+      <pre><code>@inproceedings{chou2023talestream,
+  title={Talestream: Supporting story ideation with trope knowledge},
+  author={Chou, Jean-Pe{\"\i}c and Siu, Alexa Fay and Lipka, Nedim and Rossi, Ryan and Dernoncourt, Franck and Agrawala, Maneesh},
+  booktitle={Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology},
+  pages={1--12},
+  year={2023}
+}</code></pre>
+    </section>
+  </main>
+</body>
+
+</html>

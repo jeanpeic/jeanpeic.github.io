@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
+  <title>Videography</title>
   <meta name="description" content="Jean-Peïc Chou's videography portfolio featuring documentary, wedding films, and innovative storytelling projects.">
   <meta name="keywords" content="Jean-Peïc Chou, videography, film director, wedding videographer, documentary filmmaker, creative videos, film projects, visual storytelling, Stanford filmmaker">
   <meta name="robots" content="index, follow, noimageindex">
@@ -14,18 +14,21 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jeanpeic.github.io/videos.html">
-  <meta property="og:title" content="Portfolio">
+  <meta property="og:title" content="Videography">
   <meta property="og:description" content="Jean-Peïc Chou's videography portfolio featuring documentary, wedding films, and innovative storytelling projects.">
   <meta property="og:image" content="https://jeanpeic.github.io/assets/icon/logo.png">
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://jeanpeic.github.io/videos.html">
-  <meta property="twitter:title" content="Portfolio">
+  <meta property="twitter:title" content="Videography">
   <meta property="twitter:description" content="Jean-Peïc Chou's videography portfolio featuring documentary, wedding films, and innovative storytelling projects.">
   <meta property="twitter:image" content="https://jeanpeic.github.io/assets/icon/logo.png">
   
-  <link rel="icon" href="assets/icon/logo.png" type="image/png">
+  <link rel="icon" href="assets/icon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icon/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="assets/icon/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="src/app.js"></script>
@@ -45,7 +48,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Portfolio",
+        "name": "Videography",
         "item": "https://jeanpeic.github.io/videos.html"
       }
     ]
@@ -100,6 +103,10 @@
       border-bottom-color: transparent;
       background-color: #f5f5f5;
     }
+
+    .home-link i {
+      margin-right: 0.2em;
+    }
     
     .hero-section {
       height: 100vh;
@@ -118,7 +125,7 @@
       align-items: center;
       width: 100%;
       margin-bottom: 0;
-      margin-top: -20px;
+      margin-top: -40px;
     }
     
     .title-image {
@@ -202,7 +209,6 @@
     .portfolio-item {
       position: relative;
       overflow: hidden;
-      transition: opacity 0.6s ease, transform 0.6s ease;
       cursor: pointer;
       background-color: #111;
       aspect-ratio: 16/9;
@@ -231,11 +237,6 @@
     
     .portfolio-item:hover img:not(.overlay) {
       transform: scale(1.02);
-    }
-    
-    .portfolio-item.hidden {
-      opacity: 0;
-      transform: scale(0.9);
     }
     
     .video-overlay {
@@ -289,9 +290,81 @@
     .close-button:hover {
       opacity: 0.8;
     }
-    
+
+    /* Carousel for projects with several videos */
+    .carousel-nav {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .video-overlay.carousel .carousel-nav {
+      display: flex;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: min(28.125vw, 360px); /* centred on the video */
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 245, 245, 0.4);
+      background: transparent;
+      color: #f5f5f5;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 1001;
+    }
+
+    .carousel-arrow:hover {
+      background-color: #f5f5f5;
+      border-color: #f5f5f5;
+      color: #333;
+    }
+
+    .carousel-arrow:focus-visible {
+      outline: 2px solid #f5f5f5;
+      outline-offset: 3px;
+    }
+
+    .carousel-arrow.prev {
+      left: -58px;
+    }
+
+    .carousel-arrow.next {
+      right: -58px;
+    }
+
+    .carousel-info {
+      color: #999;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .carousel-title {
+      color: #f5f5f5;
+      margin-left: 0.35em;
+    }
+
+    /* Narrow screens: arrows below the video */
+    @media (max-width: 1280px) {
+      .carousel-arrow {
+        position: static;
+        transform: none;
+      }
+    }
+
     .arrow-icon {
-      width: 24px;
+      width: 28px;
       height: auto;
       margin-top: 5px;
     }
@@ -323,6 +396,23 @@
     
     .scroll-indicator i {
       font-size: 20px;
+    }
+
+    /* "*Hire me" footnote */
+    .nickname {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      font-size: 16px;
+      font-style: italic;
+      color: #f5f5f5;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .nickname:hover {
+      opacity: 0.7;
     }
     
     .coming-soon-container {
@@ -403,6 +493,12 @@
         gap: 15px;
       }
       
+      .nickname {
+        bottom: 100px;
+        right: 32px;
+        font-size: 13px;
+      }
+      
       .scroll-indicator {
         bottom: 100px;
         font-size: 13px;
@@ -411,7 +507,7 @@
       .scroll-indicator i,
       .arrow-icon {
         font-size: 16px;
-        width: 20px;
+        width: 23px;
       }
       
     }
@@ -446,7 +542,7 @@
 </head>
 
 <body class="dark-theme">
-  <a href="index.html" class="home-link"><i class="fas fa-graduation-cap"></i> Switch to school stuff</a>
+  <a href="index.html" class="home-link"><i class="fas fa-graduation-cap"></i> Back to academic work</a>
   
   <div class="hero-section">
     <div class="title-container">
@@ -456,6 +552,7 @@
         <p>&nbsp;</p>
       </div>
     </div>
+    <a class="nickname" href="mailto:jeanpeic.chou@gmail.com">*Hire me</a>
     <div class="scroll-indicator">
       <p>showreel below</p>
       <img src="assets/scribbles/arrow_white.png" alt="Scroll down arrow" class="arrow-icon">
@@ -482,108 +579,138 @@
           <li><a data-filter="web">Web</a></li>
       </ul>
     </nav>
-    
-    <!-- La La Land -->
+
     <div class="portfolio-gallery">
+      <!-- La La Land -->
       <div class="portfolio-item all feature" data-video="https://player.vimeo.com/video/509448486?h=f6784db65f">
-        <img src="assets/portfolio/feature-1.png" alt="feature-1">
-        <img class="overlay" src="assets/portfolio/feature-overlay-1.png">
+        <img src="assets/portfolio/feature-1.webp" alt="feature-1">
+        <img class="overlay" src="assets/portfolio/feature-overlay-1.webp">
       </div>
-      
-      <!-- Solo.s -->
-      <div class="portfolio-item all feature" data-video="https://drive.google.com/file/d/1MKgDRPRU9myQjGDnkh6VsAg1hkOTeu47/preview">
-        <img src="assets/portfolio/feature-3.png" alt="feature-3">
-          <img class="overlay" src="assets/portfolio/feature-overlay-3.png">
+
+      <!-- AIRHEADS -->
+      <div class="portfolio-item all feature" data-video="https://drive.google.com/file/d/1IIvRagHH4BYN5VL7TwJkiSod_aSGKI-8/preview">
+        <img src="assets/portfolio/feature-4.webp" alt="AIRHEADS">
+        <img class="overlay" src="assets/portfolio/feature-overlay-4.webp">
       </div>
 
       <!-- Wedding Aurélie -->
       <div class="portfolio-item all wedding" data-video="">
-        <img src="assets/portfolio/wedding-1.png" alt="wedding-1">
-        <img class="overlay" src="assets/portfolio/wedding-overlay-1.png">
+        <img src="assets/portfolio/wedding-1.webp" alt="wedding-1">
+        <img class="overlay" src="assets/portfolio/wedding-overlay-1.webp">
+      </div>
+
+      <!-- Grief -->
+      <div class="portfolio-item all web" data-video="https://drive.google.com/file/d/1RBW0aIbMjQQXH7M73r0RvjD3-pxk7DSk/preview">
+        <img src="assets/portfolio/web-5.webp" alt="Grief">
+        <img class="overlay" src="assets/portfolio/web-overlay-5.webp">
+      </div>
+
+      <!-- Solo.s -->
+      <div class="portfolio-item all feature" data-video="https://drive.google.com/file/d/1MKgDRPRU9myQjGDnkh6VsAg1hkOTeu47/preview">
+        <img src="assets/portfolio/feature-3.webp" alt="feature-3">
+          <img class="overlay" src="assets/portfolio/feature-overlay-3.webp">
+      </div>
+
+      <!-- AM Podcast -->
+      <div class="portfolio-item all web" data-video="https://www.youtube.com/embed/cqZRrFJJDfc" data-playlist="am-podcast">
+        <img src="assets/portfolio/web-6.webp" alt="AM Podcast">
+        <img class="overlay" src="assets/portfolio/web-overlay-6.webp">
       </div>
 
       <!-- Vik'ura -->
       <div class="portfolio-item all documentary" data-video="https://www.youtube.com/embed/6RvW71y4oMM?si=RpEbii7wX3FkHH1L">
-        <img src="assets/portfolio/documentary-3.png" alt="documentary-3">
-        <img class="overlay" src="assets/portfolio/documentary-overlay-3.png">
+        <img src="assets/portfolio/documentary-3.webp" alt="documentary-3">
+        <img class="overlay" src="assets/portfolio/documentary-overlay-3.webp">
       </div>
 
       <!-- Wedding Claire & Clément -->
       <div class="portfolio-item all wedding" data-video="">
-        <img src="assets/portfolio/wedding-3.png" alt="wedding-3">
-        <img class="overlay" src="assets/portfolio/wedding-overlay-3.png">
-      </div>
-
-      <!-- Chez Anatole -->
-      <div class="portfolio-item all web" data-video="https://www.youtube.com/embed/JxtpHN8oCHk?si=OjgwAz32qr1X3Cv5">
-        <img src="assets/portfolio/web-1.png" alt="web-1">
-        <img class="overlay" src="assets/portfolio/web-overlay-1.png">
-      </div>
-
-      <!-- Bordeaux -->
-      <div class="portfolio-item all web" data-video="https://www.youtube.com/embed/jmGnTUdypkk?si=hc_rtr1NQvyiYBq3">
-        <img src="assets/portfolio/web-2.png" alt="web-2">
-        <img class="overlay" src="assets/portfolio/web-overlay-2.png">
-      </div>
-
-      <!-- Amazon -->
-      <div class="portfolio-item all documentary" data-video="https://drive.google.com/file/d/1wG4zyM_aph4QNJEJISaFnGYba-D8i834/preview">
-        <img src="assets/portfolio/documentary-4.png" alt="documentary-4">
-        <img class="overlay" src="assets/portfolio/documentary-overlay-4.png">
-      </div>
-
-      <!-- Wedding Elsa & Mayeul -->
-      <div class="portfolio-item all wedding" data-video="">
-        <img src="assets/portfolio/wedding-2.png" alt="wedding-2">
-        <img class="overlay" src="assets/portfolio/wedding-overlay-2.png">
-      </div>
-
-      <!-- Patagonia -->
-      <div class="portfolio-item all documentary" data-video="https://www.youtube.com/embed/89TspaI5IoY?si=vIwo1EIhmQl6GReM">
-        <img src="assets/portfolio/documentary-2.png" alt="documentary-2">
-        <img class="overlay" src="assets/portfolio/documentary-overlay-2.png">
+        <img src="assets/portfolio/wedding-3.webp" alt="wedding-3">
+        <img class="overlay" src="assets/portfolio/wedding-overlay-3.webp">
       </div>
 
       <!-- Je suis Ludivine -->
       <div class="portfolio-item all feature" data-video="">
-        <img src="assets/portfolio/feature-2.png" alt="feature-2">
-        <img class="overlay" src="assets/portfolio/feature-overlay-2.png">
+        <img src="assets/portfolio/feature-2.webp" alt="feature-2">
+        <img class="overlay" src="assets/portfolio/feature-overlay-2.webp">
       </div>
 
-      <!-- Tengo Duo -->
-      <div class="portfolio-item all ads" data-video="https://drive.google.com/file/d/1p1NaaExzG8yPDk50SwiT2u05u119aC9v/preview">
-        <img src="assets/portfolio/ads-2.png" alt="ads-2">
-        <img class="overlay" src="assets/portfolio/ads-overlay-2.png">
+      <!-- Chez Anatole -->
+      <div class="portfolio-item all web" data-video="https://www.youtube.com/embed/JxtpHN8oCHk?si=OjgwAz32qr1X3Cv5" data-playlist="chez-anatole">
+        <img src="assets/portfolio/web-1.webp" alt="web-1">
+        <img class="overlay" src="assets/portfolio/web-overlay-1.webp">
+      </div>
+
+      <!-- Wedding Elsa & Mayeul -->
+      <div class="portfolio-item all wedding" data-video="">
+        <img src="assets/portfolio/wedding-2.webp" alt="wedding-2">
+        <img class="overlay" src="assets/portfolio/wedding-overlay-2.webp">
+      </div>
+
+      <!-- Patagonia -->
+      <div class="portfolio-item all documentary" data-video="https://www.youtube.com/embed/89TspaI5IoY?si=vIwo1EIhmQl6GReM">
+        <img src="assets/portfolio/documentary-2.webp" alt="documentary-2">
+        <img class="overlay" src="assets/portfolio/documentary-overlay-2.webp">
+      </div>
+
+      <!-- Bordeaux -->
+      <div class="portfolio-item all web" data-video="https://www.youtube.com/embed/jmGnTUdypkk?si=hc_rtr1NQvyiYBq3">
+        <img src="assets/portfolio/web-2.webp" alt="web-2">
+        <img class="overlay" src="assets/portfolio/web-overlay-2.webp">
+      </div>
+
+      <!-- Stanford Symposium on AI and Psychological Science -->
+      <div class="portfolio-item all ads" data-video="https://drive.google.com/file/d/1jHi5zvMSlb_IGVer8WAAdpdzIonzMyjW/preview">
+        <img src="assets/portfolio/ads-5.webp" alt="Stanford Symposium on AI and Psychological Science">
+        <img class="overlay" src="assets/portfolio/ads-overlay-5.webp">
+      </div>
+
+      <!-- Lagu Hantu -->
+      <div class="portfolio-item all web" data-video="https://drive.google.com/file/d/1o0Rre1vJSaz97s3-nMm3BTLLydPLUer0/preview">
+        <img src="assets/portfolio/web-7.webp" alt="Lagu Hantu">
+        <img class="overlay" src="assets/portfolio/web-overlay-7.webp">
       </div>
 
       <!-- Enfant@l'hopital -->
       <div class="portfolio-item all ads" data-video="https://drive.google.com/file/d/1usaDp-Ku6a9SQVCH0OyN2QAdRKyDk6ub/preview">
-        <img src="assets/portfolio/ads-1.png" alt="ads-1">
-        <img class="overlay" src="assets/portfolio/ads-overlay-1.png">
+        <img src="assets/portfolio/ads-1.webp" alt="ads-1">
+        <img class="overlay" src="assets/portfolio/ads-overlay-1.webp">
       </div>
 
-      <!-- Uruguay -->
+      <!-- Karumbé (Uruguay) -->
       <div class="portfolio-item all documentary" data-video="https://drive.google.com/file/d/1-NvhSBULlNbo5qw4W-1EXruPeCHg5YNh/preview">
-        <img src="assets/portfolio/documentary-1.png" alt="documentary-1">
-        <img class="overlay" src="assets/portfolio/documentary-overlay-1.png">
+        <img src="assets/portfolio/documentary-1.webp" alt="documentary-1">
+        <img class="overlay" src="assets/portfolio/documentary-overlay-1.webp">
       </div>
-      
+
+      <!-- Amazon -->
+      <div class="portfolio-item all documentary" data-video="https://drive.google.com/file/d/1wG4zyM_aph4QNJEJISaFnGYba-D8i834/preview">
+        <img src="assets/portfolio/documentary-4.webp" alt="documentary-4">
+        <img class="overlay" src="assets/portfolio/documentary-overlay-4.webp">
+      </div>
+
       <!-- Tech Dev Academy -->
       <div class="portfolio-item all ads" data-video="https://drive.google.com/file/d/1ELCDxeu5rIY9mnAu6WXkFAAP1IQTBUqb/preview">
-        <img src="assets/portfolio/ads-4.png" alt="ads-4">
-        <img class="overlay" src="assets/portfolio/ads-overlay-4.png">
-      </div>
-
-      <!-- AI Trailer -->
-      <div class="portfolio-item all web" data-video="https://drive.google.com/file/d/1cpkHi8lqhS2ebFZ4Z1XJjfsKWTfLKr_P/preview">
-        <img src="assets/portfolio/web-4.png" alt="web-4">
-        <img class="overlay" src="assets/portfolio/web-overlay-4.png">
+        <img src="assets/portfolio/ads-4.webp" alt="ads-4">
+        <img class="overlay" src="assets/portfolio/ads-overlay-4.webp">
       </div>
 
       <!-- Paper Thin -->
-      <div class="portfolio-item all interactive">
-        <img src="assets/portfolio/interactive-1.png" alt="interactive-1">
-        <img class="overlay" src="assets/portfolio/interactive-overlay-1.png">
+      <div class="portfolio-item all misc">
+        <img src="assets/portfolio/interactive-1.webp" alt="interactive-1">
+        <img class="overlay" src="assets/portfolio/interactive-overlay-1.webp">
+      </div>
+
+      <!-- Tengo Duo -->
+      <div class="portfolio-item all ads" data-video="https://drive.google.com/file/d/1p1NaaExzG8yPDk50SwiT2u05u119aC9v/preview">
+        <img src="assets/portfolio/ads-2.webp" alt="ads-2">
+        <img class="overlay" src="assets/portfolio/ads-overlay-2.webp">
+      </div>
+
+      <!-- Where is Jake? -->
+      <div class="portfolio-item all misc" data-video="https://drive.google.com/file/d/1cpkHi8lqhS2ebFZ4Z1XJjfsKWTfLKr_P/preview">
+        <img src="assets/portfolio/web-4.webp" alt="web-4">
+        <img class="overlay" src="assets/portfolio/web-overlay-4.webp">
       </div>
     </div>
   </div>
@@ -595,6 +722,11 @@
           <iframe id="videoFrame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
       <div id="comingSoonContainer" class="coming-soon-container">
         <div class="coming-soon-message">Available by request</div>
+      </div>
+      <div class="carousel-nav">
+        <button class="carousel-arrow prev" aria-label="Previous video"><i class="fas fa-chevron-left"></i></button>
+        <div class="carousel-info"><span id="carouselCount"></span> <span id="carouselTitle" class="carousel-title"></span></div>
+        <button class="carousel-arrow next" aria-label="Next video"><i class="fas fa-chevron-right"></i></button>
       </div>
     </div>
   </div>
@@ -614,20 +746,64 @@
       const videoFrame = document.getElementById('videoFrame');
       const closeButton = document.querySelector('.close-button');
       const comingSoonContainer = document.getElementById('comingSoonContainer');
-      
+      const carouselCount = document.getElementById('carouselCount');
+      const carouselTitle = document.getElementById('carouselTitle');
+
+      // Tiles with data-playlist="<key>" open these videos as a carousel
+      const playlists = {
+        'chez-anatole': [
+          { src: 'https://www.youtube.com/embed/JxtpHN8oCHk', title: 'Les Échecs : Les bases en 6 minutes' },
+          { src: 'https://www.youtube.com/embed/0pPujERW0aE', title: "La Déforestation : Le Véritable Impact sur l'Environnement" },
+          { src: 'https://www.youtube.com/embed/BZwoVPlZ7jU', title: 'Combien pollue Amazon ?' },
+          { src: 'https://www.youtube.com/embed/Wz4DnVqxV70', title: '6 Satellites pour comprendre le Changement Climatique !' },
+          { src: 'https://www.youtube.com/embed/q3uNSIWX5zA', title: "Énergie Solaire : l'Énergie la moins chère au Monde ?" }
+        ],
+        'am-podcast': [
+          { src: 'https://www.youtube.com/embed/cqZRrFJJDfc', title: 'Software with Taste with Geoffrey Litt' },
+          { src: 'https://drive.google.com/file/d/1f4dKLpzj9nOnAE-qAP0LzMSh07CTmWUR/preview', title: '2026 Special Episode with Chris Manning, Jaime Teevan & Hamed Nilforoshan' }
+        ]
+      };
+      let currentPlaylist = null;
+      let currentIndex = 0;
+
+      function showPlaylistVideo(index) {
+        currentIndex = (index + currentPlaylist.length) % currentPlaylist.length;
+        const video = currentPlaylist[currentIndex];
+        videoFrame.src = video.src;
+        carouselCount.textContent = (currentIndex + 1) + ' / ' + currentPlaylist.length;
+        carouselTitle.textContent = video.title;
+      }
+
+      document.querySelector('.carousel-arrow.prev').addEventListener('click', () => showPlaylistVideo(currentIndex - 1));
+      document.querySelector('.carousel-arrow.next').addEventListener('click', () => showPlaylistVideo(currentIndex + 1));
+
       // Add event listener for the close button
       closeButton.addEventListener('click', closeVideoOverlay);
-      
-      // Add event listener for the Escape key
+
+      // Escape closes the overlay, arrow keys switch carousel videos
       document.addEventListener('keydown', function(event) {
-        if (event.key === 'Escape' && videoOverlay.classList.contains('active')) {
+        if (!videoOverlay.classList.contains('active')) return;
+        if (event.key === 'Escape') {
+          closeVideoOverlay();
+        } else if (currentPlaylist && event.key === 'ArrowLeft') {
+          showPlaylistVideo(currentIndex - 1);
+        } else if (currentPlaylist && event.key === 'ArrowRight') {
+          showPlaylistVideo(currentIndex + 1);
+        }
+      });
+
+      // Close overlay when clicking outside the video
+      videoOverlay.addEventListener('click', function(e) {
+        if (e.target === videoOverlay) {
           closeVideoOverlay();
         }
       });
-      
+
       // Function to close the video overlay
       function closeVideoOverlay() {
         videoOverlay.classList.remove('active');
+        videoOverlay.classList.remove('carousel');
+        currentPlaylist = null;
         // Clear the iframe source to stop the video
         videoFrame.src = '';
         // Hide the coming soon container
@@ -640,11 +816,18 @@
       portfolioItems.forEach(item => {
         item.addEventListener('click', () => {
           const videoUrl = item.getAttribute('data-video');
-          
+          currentPlaylist = playlists[item.getAttribute('data-playlist')] || null;
+
           // Show the overlay regardless of whether there's a video
           videoOverlay.classList.add('active');
-          
-          if (videoUrl) {
+          videoOverlay.classList.toggle('carousel', !!currentPlaylist);
+
+          if (currentPlaylist) {
+            // Carousel
+            videoFrame.style.display = 'block';
+            comingSoonContainer.style.display = 'none';
+            showPlaylistVideo(0);
+          } else if (videoUrl) {
             // If there's a video URL, show the iframe and load the video
             videoFrame.style.display = 'block';
             comingSoonContainer.style.display = 'none';
@@ -654,56 +837,56 @@
             videoFrame.style.display = 'none';
             comingSoonContainer.style.display = 'block';
           }
-          
-          // Add click event to close overlay when clicking outside the video
-          videoOverlay.addEventListener('click', function(e) {
-            // Only close if clicking outside the video frame
-            if (e.target === videoOverlay) {
-              closeVideoOverlay();
-            }
-          });
         });
       });
       
+      // Category filter: fade out, then cascade the matching tiles in
+      const gallery = document.querySelector('.portfolio-gallery');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const HEIGHT_EASE = 'cubic-bezier(.4, 0, .2, 1)';
+      const TIMING = { fadeOut: 360, fadeIn: 1140, stagger: 120, staggerSteps: 6 };
+      let filterRun = 0;
+
+      const inFilter = (el, filter) => filter === 'all' || el.classList.contains(filter);
+      const showOnly = (tiles, filter) => tiles.forEach(el => { el.style.display = inFilter(el, filter) ? '' : 'none'; });
+      // Script animations only, not the CSS hover transitions
+      const filterAnimations = () => (gallery.getAnimations ? gallery.getAnimations({ subtree: true }) : [])
+        .filter(a => !('transitionProperty' in a) && !('animationName' in a));
+
+      function filterGallery(filter) {
+        const run = ++filterRun;
+        const tiles = Array.from(gallery.querySelectorAll(':scope > .portfolio-item'));
+        filterAnimations().forEach(a => a.cancel());
+        gallery.style.removeProperty('overflow');
+        if (reduceMotion.matches || !gallery.animate || !gallery.getAnimations) { showOnly(tiles, filter); return; }
+
+        const fadeOut = gallery.animate([{ opacity: 1 }, { opacity: 0 }],
+          { duration: TIMING.fadeOut, easing: 'ease-in', fill: 'forwards' });
+        fadeOut.finished.then(() => {
+          if (run !== filterRun) return;
+          const before = gallery.offsetHeight;
+          showOnly(tiles, filter);
+          const after = gallery.offsetHeight;
+          tiles.filter(el => el.style.display !== 'none').forEach((el, i) => el.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: TIMING.fadeIn, delay: Math.min(i, TIMING.staggerSteps) * TIMING.stagger, easing: 'ease-out', fill: 'backwards' }));
+          if (before !== after) {
+            // Keep tiles off the footer while the height animates ('hidden' if 'clip' is unsupported)
+            gallery.style.overflow = 'hidden';
+            gallery.style.overflow = 'clip';
+            gallery.animate([{ height: before + 'px' }, { height: after + 'px' }], { duration: TIMING.fadeIn, easing: HEIGHT_EASE })
+              .finished.then(() => { if (run === filterRun) gallery.style.removeProperty('overflow'); }, () => {});
+          }
+          fadeOut.cancel();
+        }, () => {});
+      }
+
       filterLinks.forEach(link => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
-          
-          // Remove active class from all links
-          filterLinks.forEach(link => link.classList.remove('active'));
-          
-          // Add active class to clicked link
-          link.classList.add('active');
-          
-          // Get filter value
-          const filter = link.getAttribute('data-filter');
-          
-          // Fade out all items
-          portfolioItems.forEach(item => {
-            item.classList.add('hidden');
-          });
-          
-          // After fade out, reorganize
-          setTimeout(() => {
-            portfolioItems.forEach(item => {
-              if (filter === 'all' || item.classList.contains(filter)) {
-                item.style.visibility = 'visible';
-                item.style.display = 'block';
-              } else {
-                item.style.visibility = 'hidden';
-                item.style.display = 'none';
-              }
-            });
-            
-            // After an additional delay, remove the 'hidden' class
-            setTimeout(() => {
-              portfolioItems.forEach(item => {
-                if (item.style.display === 'block') {
-                  item.classList.remove('hidden');
-                }
-              });
-            }, 100);
-          }, 250);
+          if (link.classList.contains('active')) return;
+          filterLinks.forEach(l => l.classList.toggle('active', l === link));
+          filterGallery(link.getAttribute('data-filter'));
         });
       });
     });
