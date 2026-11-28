@@ -1,9 +1,11 @@
 User-agent: *
 Allow: /
 Disallow: /assets/scribbles/
+Disallow: /assets/portfolio/wedding
 
 # Specifically block image crawlers
 User-agent: Googlebot-Image
 Disallow: /assets/scribbles/
+Disallow: /assets/portfolio/wedding
 
-Sitemap: https://jeanpeic.github.io/sitemap.xml 
+Sitemap: https://jeanpeic.github.io/sitemap.xml
